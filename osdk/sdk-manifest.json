@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-wallet-v1",
+  "ontologyApiName": "networkAwaiAppWallet",
+  "ontologySha256": "4c42bec023de8a927cdd4f04d113d09c51cafb4e1f7b85ac4e6b46d126ca5a9d",
+  "ontologyMetadataSha256": "372ca5d456d89e3e0e9feb385191f6b0ede339b92078ad40f5382c3940c9286f",
+  "sdkTreeSha256": "48248c7332a83d8cf50922801941596bca8b58af528c208ff23c25ce074c28ef",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a2c64814495219e61f940250a979c752f7cb81e614451d7144234d10c4ebaaaf"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c8ba739b9294bd62cea8426c60519fcd5c526687a2792fb41a28239b9bedf110"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d32194f946967ac9558ad155fa38d93fbd288f56dac2f9f290631110e1d9d1c9"
+    },
+    {
+      "path": "sdk/ontology/actions/deriveAccount.ts",
+      "sha256": "ca700037e6fc5581a7d19ee44e7d61e13e6119f0b85db571832ea12813a0840e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWriterPolicy.ts",
+      "sha256": "ec9f9ffc78d97f32ac011c365802dd1be0769b9fd215a8d64182aa2c092bcdc0"
+    },
+    {
+      "path": "sdk/ontology/actions/submitIngaRef.ts",
+      "sha256": "28e1e3bf8855488939728ff181001e9c9a78fd50ef4303fa97651ee5a9aac556"
+    },
+    {
+      "path": "sdk/ontology/actions/syncBalance.ts",
+      "sha256": "ccadd338983acaee54dc38b8426bc059468bcba9cae0ba6f959e89157b66ec5d"
+    },
+    {
+      "path": "sdk/ontology/actions/unlockKeystore.ts",
+      "sha256": "d12670895938d87f386b73088d7734399ebb7cb19ef2d198f979a94c0903e0c3"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyJudgmentParity.ts",
+      "sha256": "e025011e9ace0ba6c98a85bf31a241e6d3632823f28f9e71fdd179ff92f3abf7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3ee5411e3030ce3a7f54ea377aad7a58765d723618ce5662b224d734dec8d63c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bdb96f0da753d4d3b08c48bd746b4e20b8b12f0d8e1b1b50a5b72daf03b234d3"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainDefinition.ts",
+      "sha256": "2930f822f43d923ef49f5eacac7182fbf3e2765c2882ab2c8e27a1461f92f392"
+    },
+    {
+      "path": "sdk/ontology/objects/IngaRefRecord.ts",
+      "sha256": "79fb820321ee0b44b278680ad729ffa09cb087ce4fa2b069a709f0fed30ef43e"
+    },
+    {
+      "path": "sdk/ontology/objects/JudgmentArtifact.ts",
+      "sha256": "33030526c1c93b2147a41ef8dfde15a02f314e4bee42b3010ef616ae28bdf5e0"
+    },
+    {
+      "path": "sdk/ontology/objects/KeyDerivationSession.ts",
+      "sha256": "99a11862119ebcd98307adb87fcf2a763e741502c775f3688a2844a367ff7cd6"
+    },
+    {
+      "path": "sdk/ontology/objects/UtxoRecord.ts",
+      "sha256": "d392d79430e908391f6c9659ceda0d53e7b2649f4884a784da2c0de7a329712c"
+    },
+    {
+      "path": "sdk/ontology/objects/WalletAccount.ts",
+      "sha256": "d3da1462250127b2f46dad9c70db7a13d21e1e98674dcbad70e8880e6795b475"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
