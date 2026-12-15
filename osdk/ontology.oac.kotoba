@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-wallet
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.kotobawalletontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-wallet")
+  (:iri-base "https://itonami.cloud/ns/kotoba-wallet-ontology#")
+
+  (class :kotoba-wallet-ontology/WalletAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-wallet-ontology/DomainGovernedArtifact])
+    (:primary-key :kotoba-wallet-ontology/accountId)
+    (:required [:kotoba-wallet-ontology/accountId :kotoba-wallet-ontology/chainId :kotoba-wallet-ontology/derivationPath :kotoba-wallet-ontology/publicAddress :kotoba-wallet-ontology/balanceWei :kotoba-wallet-ontology/isReceivingOnly :kotoba-wallet-ontology/lastSyncedAt :kotoba-wallet-ontology/utxoId :kotoba-wallet-ontology/refId :kotoba-wallet-ontology/judgmentId :kotoba-wallet-ontology/sessionId])
+    (:invariant "Private keys never leave the device; only public accounts are exposed in memory during an unlocked session.")
+    (:meaning "governance"))
+
+  (class :kotoba-wallet-ontology/ChainDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-wallet-ontology/DomainGovernedArtifact])
+    (:primary-key :kotoba-wallet-ontology/chainId)
+    (:required [:kotoba-wallet-ontology/chainId :kotoba-wallet-ontology/chainName :kotoba-wallet-ontology/isEvmCompatible :kotoba-wallet-ontology/isUtxoBased :kotoba-wallet-ontology/isReady :kotoba-wallet-ontology/missingCapabilities :kotoba-wallet-ontology/fiatDisplayCurrency :kotoba-wallet-ontology/accountId])
+    (:invariant "Account derivation and signing must produce byte-identical output to kotoba-lang/wallet reference implementation.")
+    (:meaning "verification"))
+
+  (class :kotoba-wallet-ontology/UtxoRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-wallet-ontology/DomainGovernedArtifact])
+    (:primary-key :kotoba-wallet-ontology/utxoId)
+    (:required [:kotoba-wallet-ontology/utxoId :kotoba-wallet-ontology/chainId :kotoba-wallet-ontology/amountSatoshi :kotoba-wallet-ontology/isSpent :kotoba-wallet-ontology/confirmations :kotoba-wallet-ontology/isRbfEligible :kotoba-wallet-ontology/capturedAt])
+    (:invariant "Only the registered did:key in INGA_WRITER_POLICY may advance a given inga ref record.")
+    (:meaning "authorization"))
+
+  (class :kotoba-wallet-ontology/IngaRefRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-wallet-ontology/DomainGovernedArtifact])
+    (:primary-key :kotoba-wallet-ontology/refId)
+    (:required [:kotoba-wallet-ontology/refId :kotoba-wallet-ontology/didKey :kotoba-wallet-ontology/refPayload :kotoba-wallet-ontology/signatureHex :kotoba-wallet-ontology/submittedAt :kotoba-wallet-ontology/isAccepted :kotoba-wallet-ontology/writerPolicyRegistered])
+    (:invariant "Chains marked isReceivingOnly must reject any send action and display only receive capabilities.")
+    (:meaning "constraint"))
+
+  (class :kotoba-wallet-ontology/JudgmentArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-wallet-ontology/DomainGovernedArtifact])
+    (:primary-key :kotoba-wallet-ontology/judgmentId)
+    (:required [:kotoba-wallet-ontology/judgmentId :kotoba-wallet-ontology/wasmHash :kotoba-wallet-ontology/sourceEdnHash :kotoba-wallet-ontology/provenanceEdnHash :kotoba-wallet-ontology/publicationEdnHash :kotoba-wallet-ontology/parityVerified :kotoba-wallet-ontology/compiledAt])
+    (:invariant "Every JudgmentArtifact must carry provenance and publication EDN hashes linking to its source and build artifacts.")
+    (:meaning "auditability"))
+
+  (class :kotoba-wallet-ontology/KeyDerivationSession
+    (:extends [:kotoba/Resource])
+    (:implements [:kotoba-wallet-ontology/DomainGovernedArtifact])
+    (:primary-key :kotoba-wallet-ontology/sessionId)
+    (:required [:kotoba-wallet-ontology/sessionId :kotoba-wallet-ontology/mnemonicHash :kotoba-wallet-ontology/passcodeHash :kotoba-wallet-ontology/pbkdf2Iterations :kotoba-wallet-ontology/isUnlocked :kotoba-wallet-ontology/exposedPublicAccounts :kotoba-wallet-ontology/unlockedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An ephemeral session tracking mnemonic unlock, PBKDF2+AES-256-GCM decryption, and in-memory public-account exposure."))
+
+  (relation :kotoba-wallet-ontology/accountBelongsToChain
+    (:from :kotoba-wallet-ontology/WalletAccount)
+    (:to :kotoba-wallet-ontology/ChainDefinition)
+    (:foreign-key :kotoba-wallet-ontology/accountId))
+
+  (relation :kotoba-wallet-ontology/utxoBelongsToAccount
+    (:from :kotoba-wallet-ontology/UtxoRecord)
+    (:to :kotoba-wallet-ontology/WalletAccount)
+    (:foreign-key :kotoba-wallet-ontology/utxoId))
+
+  (relation :kotoba-wallet-ontology/ingaRefSignedByAccount
+    (:from :kotoba-wallet-ontology/IngaRefRecord)
+    (:to :kotoba-wallet-ontology/WalletAccount)
+    (:foreign-key :kotoba-wallet-ontology/refId))
+
+  (relation :kotoba-wallet-ontology/judgmentVerifiesDerivation
+    (:from :kotoba-wallet-ontology/JudgmentArtifact)
+    (:to :kotoba-wallet-ontology/WalletAccount)
+    (:foreign-key :kotoba-wallet-ontology/judgmentId))
+
+  (relation :kotoba-wallet-ontology/sessionDerivesAccounts
+    (:from :kotoba-wallet-ontology/KeyDerivationSession)
+    (:to :kotoba-wallet-ontology/WalletAccount)
+    (:foreign-key :kotoba-wallet-ontology/sessionId))
+
+  (action :kotoba-wallet-ontology/derive-account
+    (:target :kotoba-wallet-ontology/WalletAccount)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derive a new account from the mnemonic seed for a specified chain using BIP-44 path."))
+
+  (action :kotoba-wallet-ontology/sync-balance
+    (:target :kotoba-wallet-ontology/WalletAccount)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Fetch latest on-chain balance and update the account's balanceWei and lastSyncedAt fields."))
+
+  (action :kotoba-wallet-ontology/submit-inga-ref
+    (:target :kotoba-wallet-ontology/IngaRefRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sign an inga.ref-record/v2 payload with the account's Ed25519 did:key and submit to inga-node."))
+
+  (action :kotoba-wallet-ontology/verify-judgment-parity
+    (:target :kotoba-wallet-ontology/JudgmentArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run byte-identical comparison between compiled WASM and kotoba-lang/wallet reference output."))
+
+  (action :kotoba-wallet-ontology/unlock-keystore
+    (:target :kotoba-wallet-ontology/KeyDerivationSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Decrypt the mnemonic using PBKDF2+AES-256-GCM with user passcode and expose public accounts in memory."))
+
+  (action :kotoba-wallet-ontology/register-writer-policy
+    (:target :kotoba-wallet-ontology/IngaRefRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register the account's did:key in the inga-node INGA_WRITER_POLICY to authorize ref advancement."))
+
+)
