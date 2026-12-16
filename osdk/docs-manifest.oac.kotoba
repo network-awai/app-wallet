@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for network-awai/app-wallet
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.kotobawalletontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-wallet")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3902)
+    (:md/sha256 "76e23459cdb78d96adb7683fcf8e0827052d46285cf5d3c0fa7475b1b059806f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/adr/ADR-2610131800-kotoba-wallet-app.md")
+    (:md/role :adr)
+    (:md/bytes 12242)
+    (:md/sha256 "5b8442d3acd79ac106b614248057acb47e24570d9956493da40f3a52045e8d58"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/wallet-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2719)
+    (:md/sha256 "c62b7eea46b136bdc13d8a18683f270e27aca74b4d73f756637e1c34e196c4a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/profiles/kotoba-wallet-maint/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4392)
+    (:md/sha256 "498776ff991c80bb3ac84c2bc5e380797eabbaa03557285e3a71acb791a694ba"))
+
+)

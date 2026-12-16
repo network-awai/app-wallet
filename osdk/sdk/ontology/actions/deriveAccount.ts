@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deriveAccount {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accountId: {
-      displayName: 'AccountId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    balanceWei: {
-      displayName: 'BalanceWei';
+    address: {
+      displayName: 'Address';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    balanceSat: {
+      displayName: 'BalanceSat';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     chainId: {
       displayName: 'ChainId';
@@ -47,11 +53,23 @@ export namespace deriveAccount {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    fiatBalanceUsd: {
+      displayName: 'FiatBalanceUsd';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,38 +77,20 @@ export namespace deriveAccount {
       nullable: false;
       type: 'string';
     };
-    isReceivingOnly: {
-      displayName: 'IsReceivingOnly';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    judgmentId: {
-      displayName: 'JudgmentId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    publicAddress: {
-      displayName: 'PublicAddress';
+    publicKeyHex: {
+      displayName: 'PublicKeyHex';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    refId: {
-      displayName: 'RefId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    sessionId: {
-      displayName: 'SessionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -100,12 +100,6 @@ export namespace deriveAccount {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    utxoId: {
-      displayName: 'UtxoId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -119,9 +113,11 @@ export namespace deriveAccount {
    * Derive a new account from the mnemonic seed for a specified chain using BIP-44 path.
    */
   export interface Params {
-    readonly accountId: ActionParam.PrimitiveType<'string'>;
+    readonly address?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly balanceWei?: ActionParam.PrimitiveType<'double'> | null;
+    readonly balanceSat?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly chainId: ActionParam.PrimitiveType<'string'>;
 
@@ -131,25 +127,21 @@ export namespace deriveAccount {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly fiatBalanceUsd?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReceivingOnly?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly judgmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly publicKeyHex: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly publicAddress: ActionParam.PrimitiveType<'string'>;
-
-    readonly refId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly utxoId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -178,22 +170,21 @@ export namespace deriveAccount {
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} accountId
- * @param {ActionParam.PrimitiveType<"double">} [balanceWei]
+ * @param {ActionParam.PrimitiveType<"string">} [address]
+ * @param {ActionParam.PrimitiveType<"integer">} [balanceSat]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} chainId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} derivationPath
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [fiatBalanceUsd]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReceivingOnly]
- * @param {ActionParam.PrimitiveType<"string">} [judgmentId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} publicAddress
- * @param {ActionParam.PrimitiveType<"string">} [refId]
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicKeyHex
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} [utxoId]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deriveAccount extends ActionDefinition<deriveAccount.Signatures> {

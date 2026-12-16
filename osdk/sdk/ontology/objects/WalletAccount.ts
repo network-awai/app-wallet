@@ -6,6 +6,8 @@ import type { UtxoRecord } from './UtxoRecord.js';
 import type { IngaRefRecord } from './IngaRefRecord.js';
 import type { JudgmentArtifact } from './JudgmentArtifact.js';
 import type { KeyDerivationSession } from './KeyDerivationSession.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,45 +23,52 @@ import type {
 
 export namespace WalletAccount {
   export type PropertyKeys =
-    | 'accountId'
-    | 'balanceWei'
+    | 'address'
+    | 'balanceSat'
+    | 'canonicalTargetId'
     | 'chainId'
     | 'createdAt'
     | 'derivationPath'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'fiatBalanceUsd'
     | 'governanceStatus'
-    | 'isReceivingOnly'
-    | 'judgmentId'
-    | 'lastSyncedAt'
-    | 'publicAddress'
-    | 'refId'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'publicKeyHex'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'utxoId'
     | 'validationDigest';
 
   export interface Links {
-    readonly account: $SingleLinkAccessor<UtxoRecord>;
-    readonly accounts: ChainDefinition.ObjectSet;
-    readonly judgment: $SingleLinkAccessor<JudgmentArtifact>;
-    readonly session: $SingleLinkAccessor<KeyDerivationSession>;
-    readonly signingAccount: $SingleLinkAccessor<IngaRefRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly chainDefinition: ChainDefinition.ObjectSet;
+    readonly derivationSessions: $SingleLinkAccessor<KeyDerivationSession>;
+    readonly ingaRefRecords: $SingleLinkAccessor<IngaRefRecord>;
+    readonly judgmentArtifacts: $SingleLinkAccessor<JudgmentArtifact>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly utxoRecords: $SingleLinkAccessor<UtxoRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountId'
+     *   display name: 'Address'
      */
-    readonly accountId: $PropType['string'];
+    readonly address: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BalanceWei'
+     *   display name: 'BalanceSat'
      */
-    readonly balanceWei: $PropType['double'] | undefined;
+    readonly balanceSat: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +96,21 @@ export namespace WalletAccount {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FiatBalanceUsd'
+     */
+    readonly fiatBalanceUsd: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -99,51 +120,27 @@ export namespace WalletAccount {
     /**
      *   property status: active
      *
-     *   display name: 'IsReceivingOnly'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReceivingOnly: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentId'
+     *   display name: 'PublicKeyHex'
      */
-    readonly judgmentId: $PropType['string'] | undefined;
+    readonly publicKeyHex: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PublicAddress'
-     */
-    readonly publicAddress: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RefId'
-     */
-    readonly refId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionId'
-     */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UtxoId'
-     */
-    readonly utxoId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -171,14 +168,14 @@ export interface WalletAccount extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WalletAccount';
-  primaryKeyApiName: 'accountId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WalletAccount.ObjectSet;
     props: WalletAccount.Props;
     linksType: WalletAccount.Links;
     strictProps: WalletAccount.StrictProps;
-    requiredProps: 'accountId';
+    requiredProps: 'entityId';
     apiName: 'WalletAccount';
     description: 'A derived account from the BIP-39 mnemonic seed, scoped to a specific chain derivation path.';
     displayName: 'Wallet Account';
@@ -189,34 +186,42 @@ export interface WalletAccount extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      account: $ObjectMetadata.Link<UtxoRecord, false>;
-      accounts: $ObjectMetadata.Link<ChainDefinition, true>;
-      judgment: $ObjectMetadata.Link<JudgmentArtifact, false>;
-      session: $ObjectMetadata.Link<KeyDerivationSession, false>;
-      signingAccount: $ObjectMetadata.Link<IngaRefRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      chainDefinition: $ObjectMetadata.Link<ChainDefinition, true>;
+      derivationSessions: $ObjectMetadata.Link<KeyDerivationSession, false>;
+      ingaRefRecords: $ObjectMetadata.Link<IngaRefRecord, false>;
+      judgmentArtifacts: $ObjectMetadata.Link<JudgmentArtifact, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      utxoRecords: $ObjectMetadata.Link<UtxoRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'accountId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountId'
+       *   display name: 'Address'
        */
-      accountId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      address: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BalanceWei'
+       *   display name: 'BalanceSat'
        */
-      balanceWei: $PropertyDef<'double', 'nullable', 'single'>;
+      balanceSat: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,9 +249,21 @@ export interface WalletAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FiatBalanceUsd'
+       */
+      fiatBalanceUsd: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,39 +273,21 @@ export interface WalletAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReceivingOnly'
+       *   display name: 'OntologyVerificationState'
        */
-      isReceivingOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentId'
+       *   display name: 'PublicKeyHex'
        */
-      judgmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      publicKeyHex: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PublicAddress'
-       */
-      publicAddress: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RefId'
-       */
-      refId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionId'
-       */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -298,19 +297,13 @@ export interface WalletAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UtxoId'
-       */
-      utxoId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WalletAccount';
     status: 'ACTIVE';
-    titleProperty: 'accountId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -320,7 +313,7 @@ export const WalletAccount = {
   type: 'object',
   apiName: 'WalletAccount',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'accountId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WalletAccount',

@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyJudgmentParity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    compiledAt: {
-      displayName: 'CompiledAt';
+    artifactName: {
+      displayName: 'ArtifactName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,6 +35,12 @@ export namespace verifyJudgmentParity {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,10 +53,10 @@ export namespace verifyJudgmentParity {
       nullable: false;
       type: 'string';
     };
-    judgmentId: {
-      displayName: 'JudgmentId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     parityVerified: {
@@ -53,22 +65,22 @@ export namespace verifyJudgmentParity {
       nullable: true;
       type: 'boolean';
     };
-    provenanceEdnHash: {
-      displayName: 'ProvenanceEdnHash';
+    provenanceDigest: {
+      displayName: 'ProvenanceDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publicationEdnHash: {
-      displayName: 'PublicationEdnHash';
+    publicationDigest: {
+      displayName: 'PublicationDigest';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sourceEdnHash: {
-      displayName: 'SourceEdnHash';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,8 +95,14 @@ export namespace verifyJudgmentParity {
       nullable: false;
       type: 'string';
     };
-    wasmHash: {
-      displayName: 'WasmHash';
+    verifiedAt: {
+      displayName: 'VerifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    wasmDigest: {
+      displayName: 'WasmDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,40 +110,46 @@ export namespace verifyJudgmentParity {
   };
 
   /**
-   * Run byte-identical comparison between compiled WASM and kotoba-lang/wallet reference output.
+   * Run byte-level comparison between the WASM judgment and kotoba-lang/wallet reference output.
    */
   export interface Params {
-    readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly judgmentId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly parityVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly provenanceEdnHash: ActionParam.PrimitiveType<'string'>;
+    readonly provenanceDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationEdnHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly publicationDigest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceEdnHash: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly wasmHash: ActionParam.PrimitiveType<'string'>;
+    readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly wasmDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run byte-identical comparison between compiled WASM and kotoba-lang/wallet reference output.
+     * Run byte-level comparison between the WASM judgment and kotoba-lang/wallet reference output.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyJudgmentParity.Params,
@@ -140,30 +164,33 @@ export namespace verifyJudgmentParity {
 }
 
 /**
- * Run byte-identical comparison between compiled WASM and kotoba-lang/wallet reference output.
+ * Run byte-level comparison between the WASM judgment and kotoba-lang/wallet reference output.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
+ * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} judgmentId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"boolean">} [parityVerified]
- * @param {ActionParam.PrimitiveType<"string">} provenanceEdnHash
- * @param {ActionParam.PrimitiveType<"string">} [publicationEdnHash]
- * @param {ActionParam.PrimitiveType<"string">} sourceEdnHash
+ * @param {ActionParam.PrimitiveType<"string">} provenanceDigest
+ * @param {ActionParam.PrimitiveType<"string">} [publicationDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} wasmHash
+ * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} wasmDigest
  */
 export interface verifyJudgmentParity extends ActionDefinition<verifyJudgmentParity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyJudgmentParity';
-    description: 'Run byte-identical comparison between compiled WASM and kotoba-lang/wallet reference output.';
+    description: 'Run byte-level comparison between the WASM judgment and kotoba-lang/wallet reference output.';
     displayName: 'Verify Judgment Parity';
     modifiedEntities: {
       JudgmentArtifact: {

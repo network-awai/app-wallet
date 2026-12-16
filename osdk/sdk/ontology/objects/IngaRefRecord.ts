@@ -17,14 +17,17 @@ import type {
 
 export namespace IngaRefRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'didKey'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAccepted'
+    | 'isSubmitted'
+    | 'ontologyVerificationState'
     | 'refId'
-    | 'refPayload'
+    | 'repositoryAnchorId'
     | 'signatureHex'
     | 'submittedAt'
     | 'updatedAt'
@@ -32,10 +35,16 @@ export namespace IngaRefRecord {
     | 'writerPolicyRegistered';
 
   export interface Links {
-    readonly refRecords: WalletAccount.ObjectSet;
+    readonly signingAccount: WalletAccount.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +66,12 @@ export namespace IngaRefRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,21 +84,27 @@ export namespace IngaRefRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsAccepted'
+     *   display name: 'IsSubmitted'
      */
-    readonly isAccepted: $PropType['boolean'] | undefined;
+    readonly isSubmitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RefId'
      */
-    readonly refId: $PropType['string'];
+    readonly refId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RefPayload'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly refPayload: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface IngaRefRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IngaRefRecord';
-  primaryKeyApiName: 'refId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IngaRefRecord.ObjectSet;
     props: IngaRefRecord.Props;
     linksType: IngaRefRecord.Links;
     strictProps: IngaRefRecord.StrictProps;
-    requiredProps: 'refId';
+    requiredProps: 'entityId';
     apiName: 'IngaRefRecord';
-    description: "An inga.ref-record/v2 entry signed by the wallet's Ed25519 did:key for Kotoba L1 governance.";
+    description: 'A signed inga.ref-record/v2 entry granting write permission to the Kotoba L1 ledger.';
     displayName: 'Inga Ref Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,24 @@ export interface IngaRefRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      refRecords: $ObjectMetadata.Link<WalletAccount, true>;
+      signingAccount: $ObjectMetadata.Link<WalletAccount, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'refId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +213,12 @@ export interface IngaRefRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,21 +231,27 @@ export interface IngaRefRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAccepted'
+       *   display name: 'IsSubmitted'
        */
-      isAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSubmitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RefId'
        */
-      refId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      refId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RefPayload'
+       *   display name: 'RepositoryAnchorId'
        */
-      refPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +285,7 @@ export interface IngaRefRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.IngaRefRecord';
     status: 'ACTIVE';
-    titleProperty: 'refId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const IngaRefRecord = {
   type: 'object',
   apiName: 'IngaRefRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'refId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IngaRefRecord',
