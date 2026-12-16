@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "accountId": {
+        "address": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AccountId",
-          "required": true,
+          "displayName": "Address",
+          "required": false,
           "typeClasses": []
         },
-        "balanceWei": {
+        "balanceSat": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "BalanceWei",
+          "displayName": "BalanceSat",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -65,6 +74,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -91,6 +109,15 @@
               }
             }
           }
+        },
+        "fiatBalanceUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FiatBalanceUsd",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -127,57 +154,30 @@
             }
           }
         },
-        "isReceivingOnly": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReceivingOnly",
-          "required": false,
-          "typeClasses": []
-        },
-        "judgmentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JudgmentId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastSyncedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastSyncedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "publicAddress": {
+        "publicKeyHex": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicAddress",
+          "displayName": "PublicKeyHex",
           "required": true,
           "typeClasses": []
         },
-        "refId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RefId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -187,15 +187,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "utxoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UtxoId",
           "required": false,
           "typeClasses": []
         },
@@ -223,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -247,6 +247,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -312,12 +321,21 @@
             }
           }
         },
-        "isAccepted": {
+        "isSubmitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAccepted",
+          "displayName": "IsSubmitted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -330,13 +348,13 @@
           "required": true,
           "typeClasses": []
         },
-        "refPayload": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RefPayload",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "signatureHex": {
@@ -390,7 +408,7 @@
     },
     "submit-inga-ref": {
       "apiName": "submit-inga-ref",
-      "description": "Sign an inga.ref-record/v2 payload with the account's Ed25519 did:key and submit to inga-node.",
+      "description": "Sign and submit an inga.ref-record/v2 entry to the inga-node for write-policy registration.",
       "displayName": "Submit Inga Ref",
       "operations": [
         {
@@ -399,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -423,6 +450,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -488,12 +524,21 @@
             }
           }
         },
-        "isAccepted": {
+        "isSubmitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAccepted",
+          "displayName": "IsSubmitted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -506,13 +551,13 @@
           "required": true,
           "typeClasses": []
         },
-        "refPayload": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RefPayload",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "signatureHex": {
@@ -566,7 +611,7 @@
     },
     "sync-balance": {
       "apiName": "sync-balance",
-      "description": "Fetch latest on-chain balance and update the account's balanceWei and lastSyncedAt fields.",
+      "description": "Fetch on-chain balance and UTXO state for the account, updating balanceSat and lastSyncedAt.",
       "displayName": "Sync Balance",
       "operations": [
         {
@@ -575,21 +620,30 @@
         }
       ],
       "parameters": {
-        "accountId": {
+        "address": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AccountId",
-          "required": true,
+          "displayName": "Address",
+          "required": false,
           "typeClasses": []
         },
-        "balanceWei": {
+        "balanceSat": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "BalanceWei",
+          "displayName": "BalanceSat",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -629,6 +683,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -655,6 +718,15 @@
               }
             }
           }
+        },
+        "fiatBalanceUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FiatBalanceUsd",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -691,57 +763,30 @@
             }
           }
         },
-        "isReceivingOnly": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReceivingOnly",
-          "required": false,
-          "typeClasses": []
-        },
-        "judgmentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JudgmentId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastSyncedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastSyncedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "publicAddress": {
+        "publicKeyHex": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicAddress",
+          "displayName": "PublicKeyHex",
           "required": true,
           "typeClasses": []
         },
-        "refId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RefId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -751,15 +796,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "utxoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UtxoId",
           "required": false,
           "typeClasses": []
         },
@@ -778,7 +814,7 @@
     },
     "unlock-keystore": {
       "apiName": "unlock-keystore",
-      "description": "Decrypt the mnemonic using PBKDF2+AES-256-GCM with user passcode and expose public accounts in memory.",
+      "description": "Decrypt the mnemonic from OS keychain using PBKDF2 + AES-256-GCM and open a derivation session.",
       "displayName": "Unlock Keystore",
       "operations": [
         {
@@ -787,6 +823,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chainsDerived": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ChainsDerived",
+          "required": false,
+          "typeClasses": []
+        },
+        "cipherSuite": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CipherSuite",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -802,6 +865,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -831,15 +912,6 @@
               }
             }
           }
-        },
-        "exposedPublicAccounts": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ExposedPublicAccounts",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -876,58 +948,49 @@
             }
           }
         },
-        "isUnlocked": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsUnlocked",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "keystoreProvider": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "KeystoreProvider",
           "required": false,
           "typeClasses": []
         },
-        "mnemonicHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MnemonicHash",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "passcodeHash": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PasscodeHash",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "pbkdf2Iterations": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Pbkdf2Iterations",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "unlockedAt": {
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "UnlockedAt",
-          "required": false,
+          "displayName": "StartedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -954,7 +1017,7 @@
     },
     "verify-judgment-parity": {
       "apiName": "verify-judgment-parity",
-      "description": "Run byte-identical comparison between compiled WASM and kotoba-lang/wallet reference output.",
+      "description": "Run byte-level comparison between the WASM judgment and kotoba-lang/wallet reference output.",
       "displayName": "Verify Judgment Parity",
       "operations": [
         {
@@ -963,12 +1026,21 @@
         }
       ],
       "parameters": {
-        "compiledAt": {
+        "artifactName": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompiledAt",
+          "displayName": "ArtifactName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -987,6 +1059,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -1052,13 +1133,13 @@
             }
           }
         },
-        "judgmentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JudgmentId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "parityVerified": {
@@ -1070,31 +1151,31 @@
           "required": false,
           "typeClasses": []
         },
-        "provenanceEdnHash": {
+        "provenanceDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceEdnHash",
+          "displayName": "ProvenanceDigest",
           "required": true,
           "typeClasses": []
         },
-        "publicationEdnHash": {
+        "publicationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationEdnHash",
+          "displayName": "PublicationDigest",
           "required": false,
           "typeClasses": []
         },
-        "sourceEdnHash": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceEdnHash",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1115,12 +1196,21 @@
           "required": true,
           "typeClasses": []
         },
-        "wasmHash": {
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "wasmDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WasmHash",
+          "displayName": "WasmDigest",
           "required": true,
           "typeClasses": []
         }
@@ -1131,117 +1221,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-wallet under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ChainDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1250,10 +1332,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "chain",
+          "apiName": "accounts",
           "cardinality": "ONE",
-          "displayName": "chain",
-          "foreignKeyPropertyApiName": "accountId",
+          "displayName": "accounts",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.WalletAccount.account-belongs-to-chain.ChainDefinition",
           "objectTypeApiName": "WalletAccount",
           "status": "ACTIVE"
@@ -1263,7 +1345,7 @@
         "aliases": [],
         "apiName": "ChainDefinition",
         "datasources": [],
-        "description": "Metadata for a supported blockchain including derivation rules, fee model, and readiness status.",
+        "description": "Static metadata for a supported blockchain network including derivation rules and readiness status.",
         "displayName": "Chain Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1271,14 +1353,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "chainId",
+        "primaryKey": "entityId",
         "properties": {
-          "accountId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccountId",
-            "rid": "ri.ChainDefinition.accountId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChainDefinition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1297,24 +1379,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chainName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ChainName",
-            "rid": "ri.ChainDefinition.chainName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ChainDefinition.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.ChainDefinition.displayName",
             "status": {
               "type": "active"
             },
@@ -1333,24 +1415,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ChainDefinition.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.ChainDefinition.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fiatDisplayCurrency": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FiatDisplayCurrency",
-            "rid": "ri.ChainDefinition.fiatDisplayCurrency",
+            "displayName": "ExecutionMode",
+            "rid": "ri.ChainDefinition.executionMode",
             "status": {
               "type": "active"
             },
@@ -1369,18 +1451,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEvmCompatible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEvmCompatible",
-            "rid": "ri.ChainDefinition.isEvmCompatible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isReady": {
             "dataType": {
               "type": "boolean"
@@ -1393,24 +1463,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUtxoBased": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsUtxoBased",
-            "rid": "ri.ChainDefinition.isUtxoBased",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChainDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "missingCapabilities": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MissingCapabilities",
-            "rid": "ri.ChainDefinition.missingCapabilities",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChainDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supportsReceive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SupportsReceive",
+            "rid": "ri.ChainDefinition.supportsReceive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supportsSend": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SupportsSend",
+            "rid": "ri.ChainDefinition.supportsSend",
             "status": {
               "type": "active"
             },
@@ -1423,6 +1517,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.ChainDefinition.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "utxoBased": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "UtxoBased",
+            "rid": "ri.ChainDefinition.utxoBased",
             "status": {
               "type": "active"
             },
@@ -1444,14 +1550,14 @@
         },
         "rid": "ri.ChainDefinition",
         "status": "ACTIVE",
-        "titleProperty": "chainId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "IngaRefRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1460,9 +1566,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "refRecords",
+          "apiName": "signingAccount",
           "cardinality": "MANY",
-          "displayName": "refRecords",
+          "displayName": "signingAccount",
           "linkTypeRid": "ri.IngaRefRecord.inga-ref-signed-by-account.WalletAccount",
           "objectTypeApiName": "WalletAccount",
           "status": "ACTIVE"
@@ -1472,7 +1578,7 @@
         "aliases": [],
         "apiName": "IngaRefRecord",
         "datasources": [],
-        "description": "An inga.ref-record/v2 entry signed by the wallet's Ed25519 did:key for Kotoba L1 governance.",
+        "description": "A signed inga.ref-record/v2 entry granting write permission to the Kotoba L1 ledger.",
         "displayName": "Inga Ref Record",
         "icon": {
           "color": "#2D72D2",
@@ -1480,8 +1586,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "refId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IngaRefRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1518,6 +1636,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.IngaRefRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1542,12 +1672,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAccepted": {
+          "isSubmitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAccepted",
-            "rid": "ri.IngaRefRecord.isAccepted",
+            "displayName": "IsSubmitted",
+            "rid": "ri.IngaRefRecord.isSubmitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IngaRefRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1566,12 +1708,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "refPayload": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RefPayload",
-            "rid": "ri.IngaRefRecord.refPayload",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IngaRefRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1641,14 +1783,14 @@
         },
         "rid": "ri.IngaRefRecord",
         "status": "ACTIVE",
-        "titleProperty": "refId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "JudgmentArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1657,9 +1799,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "verifiedAccounts",
+          "apiName": "verifiedAccount",
           "cardinality": "MANY",
-          "displayName": "verifiedAccounts",
+          "displayName": "verifiedAccount",
           "linkTypeRid": "ri.JudgmentArtifact.judgment-verifies-derivation.WalletAccount",
           "objectTypeApiName": "WalletAccount",
           "status": "ACTIVE"
@@ -1669,7 +1811,7 @@
         "aliases": [],
         "apiName": "JudgmentArtifact",
         "datasources": [],
-        "description": "A compiled WASM judgment module (wallet_judgment.wasm) with provenance and publication metadata for byte-identical verification.",
+        "description": "A WASM-compiled judgment module with provenance metadata used for derivation parity verification.",
         "displayName": "Judgment Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1677,14 +1819,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "judgmentId",
+        "primaryKey": "entityId",
         "properties": {
-          "compiledAt": {
+          "artifactName": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompiledAt",
-            "rid": "ri.JudgmentArtifact.compiledAt",
+            "displayName": "ArtifactName",
+            "rid": "ri.JudgmentArtifact.artifactName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JudgmentArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1715,6 +1869,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.JudgmentArtifact.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1739,12 +1905,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "judgmentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JudgmentId",
-            "rid": "ri.JudgmentArtifact.judgmentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JudgmentArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1763,36 +1929,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceEdnHash": {
+          "provenanceDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceEdnHash",
-            "rid": "ri.JudgmentArtifact.provenanceEdnHash",
+            "displayName": "ProvenanceDigest",
+            "rid": "ri.JudgmentArtifact.provenanceDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationEdnHash": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationEdnHash",
-            "rid": "ri.JudgmentArtifact.publicationEdnHash",
+            "displayName": "PublicationDigest",
+            "rid": "ri.JudgmentArtifact.publicationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceEdnHash": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceEdnHash",
-            "rid": "ri.JudgmentArtifact.sourceEdnHash",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JudgmentArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1823,12 +1989,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wasmHash": {
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.JudgmentArtifact.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "wasmDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WasmHash",
-            "rid": "ri.JudgmentArtifact.wasmHash",
+            "displayName": "WasmDigest",
+            "rid": "ri.JudgmentArtifact.wasmDigest",
             "status": {
               "type": "active"
             },
@@ -1838,14 +2016,14 @@
         },
         "rid": "ri.JudgmentArtifact",
         "status": "ACTIVE",
-        "titleProperty": "judgmentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KeyDerivationSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1854,10 +2032,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "derivedAccounts",
+          "apiName": "derivedAccount",
           "cardinality": "MANY",
-          "displayName": "derivedAccounts",
-          "linkTypeRid": "ri.KeyDerivationSession.session-derives-accounts.WalletAccount",
+          "displayName": "derivedAccount",
+          "linkTypeRid": "ri.KeyDerivationSession.session-derives-account.WalletAccount",
           "objectTypeApiName": "WalletAccount",
           "status": "ACTIVE"
         }
@@ -1866,7 +2044,7 @@
         "aliases": [],
         "apiName": "KeyDerivationSession",
         "datasources": [],
-        "description": "An ephemeral session tracking mnemonic unlock, PBKDF2+AES-256-GCM decryption, and in-memory public-account exposure.",
+        "description": "An ephemeral session tracking mnemonic unlock, PBKDF2 decryption, and in-memory key material lifecycle.",
         "displayName": "Key Derivation Session",
         "icon": {
           "color": "#2D72D2",
@@ -1874,8 +2052,44 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sessionId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KeyDerivationSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainsDerived": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ChainsDerived",
+            "rid": "ri.KeyDerivationSession.chainsDerived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cipherSuite": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CipherSuite",
+            "rid": "ri.KeyDerivationSession.cipherSuite",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1900,24 +2114,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "endedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.KeyDerivationSession.executionMode",
+            "displayName": "EndedAt",
+            "rid": "ri.KeyDerivationSession.endedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exposedPublicAccounts": {
+          "entityId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ExposedPublicAccounts",
-            "rid": "ri.KeyDerivationSession.exposedPublicAccounts",
+            "displayName": "EntityId",
+            "rid": "ri.KeyDerivationSession.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.KeyDerivationSession.executionMode",
             "status": {
               "type": "active"
             },
@@ -1936,72 +2162,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUnlocked": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsUnlocked",
-            "rid": "ri.KeyDerivationSession.isUnlocked",
+            "displayName": "IsActive",
+            "rid": "ri.KeyDerivationSession.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mnemonicHash": {
+          "keystoreProvider": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MnemonicHash",
-            "rid": "ri.KeyDerivationSession.mnemonicHash",
+            "displayName": "KeystoreProvider",
+            "rid": "ri.KeyDerivationSession.keystoreProvider",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passcodeHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PasscodeHash",
-            "rid": "ri.KeyDerivationSession.passcodeHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KeyDerivationSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pbkdf2Iterations": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Pbkdf2Iterations",
-            "rid": "ri.KeyDerivationSession.pbkdf2Iterations",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.KeyDerivationSession.sessionId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KeyDerivationSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unlockedAt": {
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "UnlockedAt",
-            "rid": "ri.KeyDerivationSession.unlockedAt",
+            "displayName": "StartedAt",
+            "rid": "ri.KeyDerivationSession.startedAt",
             "status": {
               "type": "active"
             },
@@ -2035,14 +2249,14 @@
         },
         "rid": "ri.KeyDerivationSession",
         "status": "ACTIVE",
-        "titleProperty": "sessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "UtxoRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2051,9 +2265,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "utxos",
+          "apiName": "walletAccount",
           "cardinality": "MANY",
-          "displayName": "utxos",
+          "displayName": "walletAccount",
           "linkTypeRid": "ri.UtxoRecord.utxo-belongs-to-account.WalletAccount",
           "objectTypeApiName": "WalletAccount",
           "status": "ACTIVE"
@@ -2063,7 +2277,7 @@
         "aliases": [],
         "apiName": "UtxoRecord",
         "datasources": [],
-        "description": "An unspent transaction output tracked for BTC, LTC, and DOGE chains.",
+        "description": "An individual unspent transaction output tracked for BTC-family chains.",
         "displayName": "UTXO Record",
         "icon": {
           "color": "#2D72D2",
@@ -2071,38 +2285,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "utxoId",
+        "primaryKey": "entityId",
         "properties": {
-          "amountSatoshi": {
+          "amountSat": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "AmountSatoshi",
-            "rid": "ri.UtxoRecord.amountSatoshi",
+            "displayName": "AmountSat",
+            "rid": "ri.UtxoRecord.amountSat",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capturedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CapturedAt",
-            "rid": "ri.UtxoRecord.capturedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "chainId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChainId",
-            "rid": "ri.UtxoRecord.chainId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UtxoRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2145,6 +2347,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.UtxoRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2169,18 +2383,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRbfEligible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsRbfEligible",
-            "rid": "ri.UtxoRecord.isRbfEligible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isSpent": {
             "dataType": {
               "type": "boolean"
@@ -2193,24 +2395,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "UpdatedAt",
-            "rid": "ri.UtxoRecord.updatedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UtxoRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "utxoId": {
+          "outputIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "OutputIndex",
+            "rid": "ri.UtxoRecord.outputIndex",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UtxoId",
-            "rid": "ri.UtxoRecord.utxoId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UtxoRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scriptType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScriptType",
+            "rid": "ri.UtxoRecord.scriptType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "txId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TxId",
+            "rid": "ri.UtxoRecord.txId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.UtxoRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2232,14 +2482,14 @@
         },
         "rid": "ri.UtxoRecord",
         "status": "ACTIVE",
-        "titleProperty": "utxoId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WalletAccount": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2248,47 +2498,65 @@
       },
       "linkTypes": [
         {
-          "apiName": "accounts",
+          "apiName": "chainDefinition",
           "cardinality": "MANY",
-          "displayName": "accounts",
+          "displayName": "chainDefinition",
           "linkTypeRid": "ri.WalletAccount.account-belongs-to-chain.ChainDefinition",
           "objectTypeApiName": "ChainDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "account",
+          "apiName": "utxoRecords",
           "cardinality": "ONE",
-          "displayName": "account",
-          "foreignKeyPropertyApiName": "utxoId",
+          "displayName": "utxoRecords",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.UtxoRecord.utxo-belongs-to-account.WalletAccount",
           "objectTypeApiName": "UtxoRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signingAccount",
+          "apiName": "ingaRefRecords",
           "cardinality": "ONE",
-          "displayName": "signingAccount",
-          "foreignKeyPropertyApiName": "refId",
+          "displayName": "ingaRefRecords",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.IngaRefRecord.inga-ref-signed-by-account.WalletAccount",
           "objectTypeApiName": "IngaRefRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "judgment",
+          "apiName": "judgmentArtifacts",
           "cardinality": "ONE",
-          "displayName": "judgment",
-          "foreignKeyPropertyApiName": "judgmentId",
+          "displayName": "judgmentArtifacts",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.JudgmentArtifact.judgment-verifies-derivation.WalletAccount",
           "objectTypeApiName": "JudgmentArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "session",
+          "apiName": "derivationSessions",
           "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.KeyDerivationSession.session-derives-accounts.WalletAccount",
+          "displayName": "derivationSessions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KeyDerivationSession.session-derives-account.WalletAccount",
           "objectTypeApiName": "KeyDerivationSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotoba-wallet-ontology-to-repository-anchor.WalletAccount",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotoba-wallet-ontology-to-canonical-parent.WalletAccount",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2304,26 +2572,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "accountId",
+        "primaryKey": "entityId",
         "properties": {
-          "accountId": {
+          "address": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccountId",
-            "rid": "ri.WalletAccount.accountId",
+            "displayName": "Address",
+            "rid": "ri.WalletAccount.address",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "balanceWei": {
+          "balanceSat": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "BalanceWei",
-            "rid": "ri.WalletAccount.balanceWei",
+            "displayName": "BalanceSat",
+            "rid": "ri.WalletAccount.balanceSat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WalletAccount.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2378,12 +2658,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WalletAccount.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.WalletAccount.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fiatBalanceUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FiatBalanceUsd",
+            "rid": "ri.WalletAccount.fiatBalanceUsd",
             "status": {
               "type": "active"
             },
@@ -2402,72 +2706,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReceivingOnly": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsReceivingOnly",
-            "rid": "ri.WalletAccount.isReceivingOnly",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "judgmentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JudgmentId",
-            "rid": "ri.WalletAccount.judgmentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WalletAccount.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.WalletAccount.lastSyncedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicAddress": {
+          "publicKeyHex": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicAddress",
-            "rid": "ri.WalletAccount.publicAddress",
+            "displayName": "PublicKeyHex",
+            "rid": "ri.WalletAccount.publicKeyHex",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "refId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RefId",
-            "rid": "ri.WalletAccount.refId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.WalletAccount.sessionId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WalletAccount.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2480,18 +2748,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.WalletAccount.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "utxoId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "UtxoId",
-            "rid": "ri.WalletAccount.utxoId",
             "status": {
               "type": "active"
             },
@@ -2513,57 +2769,179 @@
         },
         "rid": "ri.WalletAccount",
         "status": "ACTIVE",
-        "titleProperty": "accountId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotobaWalletOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kotobaWalletOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kotoba-wallet-ontology-to-repository-anchor.WalletAccount",
+          "objectTypeApiName": "WalletAccount",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kotobaWalletOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kotobaWalletOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kotoba-wallet-ontology-to-canonical-parent.WalletAccount",
+          "objectTypeApiName": "WalletAccount",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppWallet",
-    "description": "Non-custodial multi-chain wallet ontology covering key derivation, chain balances, UTXO tracking, inga ref-record governance, and judgment verification for the Kotoba Wallet application.",
+    "description": "Non-custodial multi-chain wallet domain covering account derivation, UTXO tracking, inga write-policy governance, and judgment artifact verification.",
     "displayName": "Kotoba Wallet Domain Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-wallet-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

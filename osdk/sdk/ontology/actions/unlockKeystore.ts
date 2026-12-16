@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace unlockKeystore {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    chainsDerived: {
+      displayName: 'ChainsDerived';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    cipherSuite: {
+      displayName: 'CipherSuite';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,17 +41,23 @@ export namespace unlockKeystore {
       nullable: false;
       type: 'boolean';
     };
+    endedAt: {
+      displayName: 'EndedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    exposedPublicAccounts: {
-      displayName: 'ExposedPublicAccounts';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -41,40 +65,34 @@ export namespace unlockKeystore {
       nullable: false;
       type: 'string';
     };
-    isUnlocked: {
-      displayName: 'IsUnlocked';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    mnemonicHash: {
-      displayName: 'MnemonicHash';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    passcodeHash: {
-      displayName: 'PasscodeHash';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    pbkdf2Iterations: {
-      displayName: 'Pbkdf2Iterations';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    sessionId: {
-      displayName: 'SessionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    unlockedAt: {
-      displayName: 'UnlockedAt';
+    keystoreProvider: {
+      displayName: 'KeystoreProvider';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
     updatedAt: {
@@ -92,30 +110,36 @@ export namespace unlockKeystore {
   };
 
   /**
-   * Decrypt the mnemonic using PBKDF2+AES-256-GCM with user passcode and expose public accounts in memory.
+   * Decrypt the mnemonic from OS keychain using PBKDF2 + AES-256-GCM and open a derivation session.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly chainsDerived?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly cipherSuite?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly endedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly exposedPublicAccounts?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUnlocked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly mnemonicHash: ActionParam.PrimitiveType<'string'>;
+    readonly keystoreProvider?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly passcodeHash: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pbkdf2Iterations: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly unlockedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace unlockKeystore {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Decrypt the mnemonic using PBKDF2+AES-256-GCM with user passcode and expose public accounts in memory.
+     * Decrypt the mnemonic from OS keychain using PBKDF2 + AES-256-GCM and open a derivation session.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: unlockKeystore.Params,
@@ -140,30 +164,33 @@ export namespace unlockKeystore {
 }
 
 /**
- * Decrypt the mnemonic using PBKDF2+AES-256-GCM with user passcode and expose public accounts in memory.
+ * Decrypt the mnemonic from OS keychain using PBKDF2 + AES-256-GCM and open a derivation session.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [chainsDerived]
+ * @param {ActionParam.PrimitiveType<"string">} [cipherSuite]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} endedAt
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [exposedPublicAccounts]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUnlocked]
- * @param {ActionParam.PrimitiveType<"string">} mnemonicHash
- * @param {ActionParam.PrimitiveType<"string">} passcodeHash
- * @param {ActionParam.PrimitiveType<"integer">} pbkdf2Iterations
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [unlockedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [keystoreProvider]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface unlockKeystore extends ActionDefinition<unlockKeystore.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'unlockKeystore';
-    description: 'Decrypt the mnemonic using PBKDF2+AES-256-GCM with user passcode and expose public accounts in memory.';
+    description: 'Decrypt the mnemonic from OS keychain using PBKDF2 + AES-256-GCM and open a derivation session.';
     displayName: 'Unlock Keystore';
     modifiedEntities: {
       KeyDerivationSession: {

@@ -17,43 +17,40 @@ import type {
 
 export namespace UtxoRecord {
   export type PropertyKeys =
-    | 'amountSatoshi'
-    | 'capturedAt'
-    | 'chainId'
+    | 'amountSat'
+    | 'canonicalTargetId'
     | 'confirmations'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRbfEligible'
     | 'isSpent'
+    | 'ontologyVerificationState'
+    | 'outputIndex'
+    | 'repositoryAnchorId'
+    | 'scriptType'
+    | 'txId'
     | 'updatedAt'
-    | 'utxoId'
     | 'validationDigest';
 
   export interface Links {
-    readonly utxos: WalletAccount.ObjectSet;
+    readonly walletAccount: WalletAccount.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmountSatoshi'
+     *   display name: 'AmountSat'
      */
-    readonly amountSatoshi: $PropType['integer'] | undefined;
+    readonly amountSat: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChainId'
-     */
-    readonly chainId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +72,12 @@ export namespace UtxoRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,27 +90,45 @@ export namespace UtxoRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsRbfEligible'
-     */
-    readonly isRbfEligible: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsSpent'
      */
     readonly isSpent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UtxoId'
+     *   display name: 'OutputIndex'
      */
-    readonly utxoId: $PropType['string'];
+    readonly outputIndex: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScriptType'
+     */
+    readonly scriptType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TxId'
+     */
+    readonly txId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface UtxoRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'UtxoRecord';
-  primaryKeyApiName: 'utxoId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: UtxoRecord.ObjectSet;
     props: UtxoRecord.Props;
     linksType: UtxoRecord.Links;
     strictProps: UtxoRecord.StrictProps;
-    requiredProps: 'utxoId';
+    requiredProps: 'entityId';
     apiName: 'UtxoRecord';
-    description: 'An unspent transaction output tracked for BTC, LTC, and DOGE chains.';
+    description: 'An individual unspent transaction output tracked for BTC-family chains.';
     displayName: 'UTXO Record';
     icon: {
       type: 'blueprint';
@@ -153,36 +174,30 @@ export interface UtxoRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      utxos: $ObjectMetadata.Link<WalletAccount, true>;
+      walletAccount: $ObjectMetadata.Link<WalletAccount, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'utxoId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmountSatoshi'
+       *   display name: 'AmountSat'
        */
-      amountSatoshi: $PropertyDef<'integer', 'nullable', 'single'>;
+      amountSat: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChainId'
-       */
-      chainId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +219,12 @@ export interface UtxoRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,15 +237,39 @@ export interface UtxoRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRbfEligible'
-       */
-      isRbfEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsSpent'
        */
       isSpent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutputIndex'
+       */
+      outputIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScriptType'
+       */
+      scriptType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TxId'
+       */
+      txId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,19 +279,13 @@ export interface UtxoRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UtxoId'
-       */
-      utxoId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.UtxoRecord';
     status: 'ACTIVE';
-    titleProperty: 'utxoId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const UtxoRecord = {
   type: 'object',
   apiName: 'UtxoRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'utxoId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.UtxoRecord',

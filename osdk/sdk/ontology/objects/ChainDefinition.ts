@@ -17,44 +17,40 @@ import type {
 
 export namespace ChainDefinition {
   export type PropertyKeys =
-    | 'accountId'
+    | 'canonicalTargetId'
     | 'chainId'
-    | 'chainName'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fiatDisplayCurrency'
     | 'governanceStatus'
-    | 'isEvmCompatible'
     | 'isReady'
-    | 'isUtxoBased'
-    | 'missingCapabilities'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'supportsReceive'
+    | 'supportsSend'
     | 'updatedAt'
+    | 'utxoBased'
     | 'validationDigest';
 
   export interface Links {
-    readonly chain: $SingleLinkAccessor<WalletAccount>;
+    readonly accounts: $SingleLinkAccessor<WalletAccount>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ChainId'
      */
-    readonly chainId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChainName'
-     */
-    readonly chainName: $PropType['string'] | undefined;
+    readonly chainId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +60,21 @@ export namespace ChainDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,21 +84,9 @@ export namespace ChainDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'FiatDisplayCurrency'
-     */
-    readonly fiatDisplayCurrency: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsEvmCompatible'
-     */
-    readonly isEvmCompatible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -100,21 +96,39 @@ export namespace ChainDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsUtxoBased'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUtxoBased: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissingCapabilities'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly missingCapabilities: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupportsReceive'
+     */
+    readonly supportsReceive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupportsSend'
+     */
+    readonly supportsSend: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UtxoBased'
+     */
+    readonly utxoBased: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -142,16 +156,16 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ChainDefinition';
-  primaryKeyApiName: 'chainId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ChainDefinition.ObjectSet;
     props: ChainDefinition.Props;
     linksType: ChainDefinition.Links;
     strictProps: ChainDefinition.StrictProps;
-    requiredProps: 'chainId';
+    requiredProps: 'entityId';
     apiName: 'ChainDefinition';
-    description: 'Metadata for a supported blockchain including derivation rules, fee model, and readiness status.';
+    description: 'Static metadata for a supported blockchain network including derivation rules and readiness status.';
     displayName: 'Chain Definition';
     icon: {
       type: 'blueprint';
@@ -160,36 +174,30 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chain: $ObjectMetadata.Link<WalletAccount, false>;
+      accounts: $ObjectMetadata.Link<WalletAccount, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'chainId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountId'
+       *   display name: 'CanonicalTargetId'
        */
-      accountId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ChainId'
        */
-      chainId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChainName'
-       */
-      chainName: $PropertyDef<'string', 'nullable', 'single'>;
+      chainId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +207,21 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,21 +231,9 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FiatDisplayCurrency'
-       */
-      fiatDisplayCurrency: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsEvmCompatible'
-       */
-      isEvmCompatible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,15 +243,27 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUtxoBased'
+       *   display name: 'OntologyVerificationState'
        */
-      isUtxoBased: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissingCapabilities'
+       *   display name: 'RepositoryAnchorId'
        */
-      missingCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupportsReceive'
+       */
+      supportsReceive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupportsSend'
+       */
+      supportsSend: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,13 +273,19 @@ export interface ChainDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'UtxoBased'
+       */
+      utxoBased: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ChainDefinition';
     status: 'ACTIVE';
-    titleProperty: 'chainId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +295,7 @@ export const ChainDefinition = {
   type: 'object',
   apiName: 'ChainDefinition',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'chainId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ChainDefinition',

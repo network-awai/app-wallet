@@ -17,25 +17,46 @@ import type {
 
 export namespace KeyDerivationSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'chainsDerived'
+    | 'cipherSuite'
     | 'createdAt'
     | 'egressPermitted'
+    | 'endedAt'
+    | 'entityId'
     | 'executionMode'
-    | 'exposedPublicAccounts'
     | 'governanceStatus'
-    | 'isUnlocked'
-    | 'mnemonicHash'
-    | 'passcodeHash'
-    | 'pbkdf2Iterations'
-    | 'sessionId'
-    | 'unlockedAt'
+    | 'isActive'
+    | 'keystoreProvider'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly derivedAccounts: WalletAccount.ObjectSet;
+    readonly derivedAccount: WalletAccount.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChainsDerived'
+     */
+    readonly chainsDerived: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CipherSuite'
+     */
+    readonly cipherSuite: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +72,21 @@ export namespace KeyDerivationSession {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EndedAt'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly endedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExposedPublicAccounts'
+     *   display name: 'EntityId'
      */
-    readonly exposedPublicAccounts: $PropType['integer'] | undefined;
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +96,33 @@ export namespace KeyDerivationSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsUnlocked'
+     *   display name: 'IsActive'
      */
-    readonly isUnlocked: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MnemonicHash'
+     *   display name: 'KeystoreProvider'
      */
-    readonly mnemonicHash: $PropType['string'] | undefined;
+    readonly keystoreProvider: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PasscodeHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passcodeHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Pbkdf2Iterations'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pbkdf2Iterations: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'StartedAt'
      */
-    readonly sessionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnlockedAt'
-     */
-    readonly unlockedAt: $PropType['timestamp'] | undefined;
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface KeyDerivationSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KeyDerivationSession';
-  primaryKeyApiName: 'sessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KeyDerivationSession.ObjectSet;
     props: KeyDerivationSession.Props;
     linksType: KeyDerivationSession.Links;
     strictProps: KeyDerivationSession.StrictProps;
-    requiredProps: 'sessionId';
+    requiredProps: 'entityId';
     apiName: 'KeyDerivationSession';
-    description: 'An ephemeral session tracking mnemonic unlock, PBKDF2+AES-256-GCM decryption, and in-memory public-account exposure.';
+    description: 'An ephemeral session tracking mnemonic unlock, PBKDF2 decryption, and in-memory key material lifecycle.';
     displayName: 'Key Derivation Session';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,36 @@ export interface KeyDerivationSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedAccounts: $ObjectMetadata.Link<WalletAccount, true>;
+      derivedAccount: $ObjectMetadata.Link<WalletAccount, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChainsDerived'
+       */
+      chainsDerived: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CipherSuite'
+       */
+      cipherSuite: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +219,21 @@ export interface KeyDerivationSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EndedAt'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExposedPublicAccounts'
+       *   display name: 'EntityId'
        */
-      exposedPublicAccounts: $PropertyDef<'integer', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +243,33 @@ export interface KeyDerivationSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUnlocked'
+       *   display name: 'IsActive'
        */
-      isUnlocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MnemonicHash'
+       *   display name: 'KeystoreProvider'
        */
-      mnemonicHash: $PropertyDef<'string', 'nullable', 'single'>;
+      keystoreProvider: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PasscodeHash'
+       *   display name: 'OntologyVerificationState'
        */
-      passcodeHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Pbkdf2Iterations'
+       *   display name: 'RepositoryAnchorId'
        */
-      pbkdf2Iterations: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'StartedAt'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnlockedAt'
-       */
-      unlockedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +285,7 @@ export interface KeyDerivationSession extends $ObjectTypeDefinition {
     };
     rid: 'ri.KeyDerivationSession';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const KeyDerivationSession = {
   type: 'object',
   apiName: 'KeyDerivationSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KeyDerivationSession',

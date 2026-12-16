@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitIngaRef {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace submitIngaRef {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,11 +53,17 @@ export namespace submitIngaRef {
       nullable: false;
       type: 'string';
     };
-    isAccepted: {
-      displayName: 'IsAccepted';
+    isSubmitted: {
+      displayName: 'IsSubmitted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     refId: {
       displayName: 'RefId';
@@ -53,10 +71,10 @@ export namespace submitIngaRef {
       nullable: false;
       type: 'string';
     };
-    refPayload: {
-      displayName: 'RefPayload';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     signatureHex: {
@@ -92,24 +110,30 @@ export namespace submitIngaRef {
   };
 
   /**
-   * Sign an inga.ref-record/v2 payload with the account's Ed25519 did:key and submit to inga-node.
+   * Sign and submit an inga.ref-record/v2 entry to the inga-node for write-policy registration.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly didKey: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAccepted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSubmitted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly refId: ActionParam.PrimitiveType<'string'>;
 
-    readonly refPayload: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly signatureHex: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace submitIngaRef {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sign an inga.ref-record/v2 payload with the account's Ed25519 did:key and submit to inga-node.
+     * Sign and submit an inga.ref-record/v2 entry to the inga-node for write-policy registration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitIngaRef.Params,
@@ -140,20 +164,23 @@ export namespace submitIngaRef {
 }
 
 /**
- * Sign an inga.ref-record/v2 payload with the account's Ed25519 did:key and submit to inga-node.
+ * Sign and submit an inga.ref-record/v2 entry to the inga-node for write-policy registration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} didKey
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAccepted]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSubmitted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} refId
- * @param {ActionParam.PrimitiveType<"string">} refPayload
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} signatureHex
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace submitIngaRef {
 export interface submitIngaRef extends ActionDefinition<submitIngaRef.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitIngaRef';
-    description: "Sign an inga.ref-record/v2 payload with the account's Ed25519 did:key and submit to inga-node.";
+    description: 'Sign and submit an inga.ref-record/v2 entry to the inga-node for write-policy registration.';
     displayName: 'Submit Inga Ref';
     modifiedEntities: {
       IngaRefRecord: {

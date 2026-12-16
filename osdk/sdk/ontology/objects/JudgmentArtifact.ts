@@ -17,31 +17,40 @@ import type {
 
 export namespace JudgmentArtifact {
   export type PropertyKeys =
-    | 'compiledAt'
+    | 'artifactName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'judgmentId'
+    | 'ontologyVerificationState'
     | 'parityVerified'
-    | 'provenanceEdnHash'
-    | 'publicationEdnHash'
-    | 'sourceEdnHash'
+    | 'provenanceDigest'
+    | 'publicationDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wasmHash';
+    | 'verifiedAt'
+    | 'wasmDigest';
 
   export interface Links {
-    readonly verifiedAccounts: WalletAccount.ObjectSet;
+    readonly verifiedAccount: WalletAccount.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'ArtifactName'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly artifactName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +66,12 @@ export namespace JudgmentArtifact {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,9 +84,9 @@ export namespace JudgmentArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly judgmentId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +96,21 @@ export namespace JudgmentArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceEdnHash'
+     *   display name: 'ProvenanceDigest'
      */
-    readonly provenanceEdnHash: $PropType['string'] | undefined;
+    readonly provenanceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationEdnHash'
+     *   display name: 'PublicationDigest'
      */
-    readonly publicationEdnHash: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceEdnHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceEdnHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +126,15 @@ export namespace JudgmentArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'WasmHash'
+     *   display name: 'VerifiedAt'
      */
-    readonly wasmHash: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WasmDigest'
+     */
+    readonly wasmDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +156,16 @@ export interface JudgmentArtifact extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JudgmentArtifact';
-  primaryKeyApiName: 'judgmentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JudgmentArtifact.ObjectSet;
     props: JudgmentArtifact.Props;
     linksType: JudgmentArtifact.Links;
     strictProps: JudgmentArtifact.StrictProps;
-    requiredProps: 'judgmentId';
+    requiredProps: 'entityId';
     apiName: 'JudgmentArtifact';
-    description: 'A compiled WASM judgment module (wallet_judgment.wasm) with provenance and publication metadata for byte-identical verification.';
+    description: 'A WASM-compiled judgment module with provenance metadata used for derivation parity verification.';
     displayName: 'Judgment Artifact';
     icon: {
       type: 'blueprint';
@@ -153,24 +174,30 @@ export interface JudgmentArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      verifiedAccounts: $ObjectMetadata.Link<WalletAccount, true>;
+      verifiedAccount: $ObjectMetadata.Link<WalletAccount, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'judgmentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'ArtifactName'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +213,12 @@ export interface JudgmentArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,9 +231,9 @@ export interface JudgmentArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentId'
+       *   display name: 'OntologyVerificationState'
        */
-      judgmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +243,21 @@ export interface JudgmentArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceEdnHash'
+       *   display name: 'ProvenanceDigest'
        */
-      provenanceEdnHash: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationEdnHash'
+       *   display name: 'PublicationDigest'
        */
-      publicationEdnHash: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceEdnHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceEdnHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,13 +273,19 @@ export interface JudgmentArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WasmHash'
+       *   display name: 'VerifiedAt'
        */
-      wasmHash: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WasmDigest'
+       */
+      wasmDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.JudgmentArtifact';
     status: 'ACTIVE';
-    titleProperty: 'judgmentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const JudgmentArtifact = {
   type: 'object',
   apiName: 'JudgmentArtifact',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'judgmentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JudgmentArtifact',
